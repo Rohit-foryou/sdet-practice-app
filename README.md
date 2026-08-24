@@ -1,5 +1,7 @@
 # SDET Practice App
 
+[![Playwright Tests](https://github.com/Rohit-foryou/sdet-practice-app/actions/workflows/playwright.yml/badge.svg)](https://github.com/Rohit-foryou/sdet-practice-app/actions/workflows/playwright.yml)
+
 A small web app **and** REST API built for practicing test automation — UI actions, API testing, and CI/CD. The same in-memory data powers both the UI and the API, so you can create data through the API and verify it in the UI.
 
 ## Run it
