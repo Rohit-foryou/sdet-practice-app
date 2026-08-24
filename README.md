@@ -1,58 +1,77 @@
-# SDET Practice App
+# Playwright + TypeScript Test Automation Framework
 
-[![Playwright Tests](https://github.com/Rohit-foryou/sdet-practice-app/actions/workflows/playwright.yml/badge.svg)](https://github.com/Rohit-foryou/sdet-practice-app/actions/workflows/playwright.yml)
+![Playwright Tests](https://github.com/Rohit-foryou/sdet-practice-app/actions/workflows/playwright.yml/badge.svg)
 
-A small web app **and** REST API built for practicing test automation — UI actions, API testing, and CI/CD. The same in-memory data powers both the UI and the API, so you can create data through the API and verify it in the UI.
+An end-to-end test automation framework built with **Playwright** and **TypeScript**, covering UI, API, and hybrid testing against a full-stack application, with a **GitHub Actions CI pipeline** that runs the entire suite on every push across multiple browsers.
 
-## Run it
+The repository includes both the **system under test** (a Node/Express app with a web UI and a REST API) and the **test framework** that exercises it — so the whole thing is self-contained and runs with two commands.
 
-```bash
-npm install          # install dependencies
-npm start            # start the app at http://localhost:3000
+## Highlights
+
+- **Page Object Model** with a shared `BasePage` and inheritance, keeping locators and page actions out of the tests
+- **Custom fixtures** (Playwright's dependency injection) that provide a ready `LoginPage`, an already-authenticated page, and an auth token to any test that asks for one
+- **API testing** with the `request` fixture: full CRUD, auth-token flows, status-code and JSON-body assertions, and negative (unauthorized) cases
+- **Hybrid testing** — data created via the API is verified through the UI, using unique per-test data so it stays parallel-safe
+- **Test isolation** via a reset hook and serial execution for state-mutating suites
+- **Cross-browser** runs across Chromium and Firefox, configured as Playwright projects
+- **CI/CD** — GitHub Actions runs the full suite on every push and pull request, with retries enabled in CI and the HTML report uploaded as an artifact
+
+## Tech stack
+
+Playwright · TypeScript · Node.js / Express · GitHub Actions
+
+## Project structure
+
+```
+pages/         Page objects (BasePage, LoginPage, WidgetsPage)
+fixtures/      Custom test fixtures (loginPage, authenticatedPage, authToken)
+tests/         UI, API, and hybrid test specs
+public/        The web UI under test (login, products, widgets)
+server.js      Express server: serves the UI and the REST API
+playwright.config.ts   Projects, retries, reporter, and auto-started web server
+.github/workflows/     GitHub Actions CI pipeline
 ```
 
-Open http://localhost:3000 in a browser and click around.
+## Running it
 
-## Run the sample tests
-
-The Playwright config auto-starts the app, so you don't need it running separately:
+Install dependencies and run the suite — Playwright starts the app automatically, so nothing else needs to be running:
 
 ```bash
 npm install
-npx playwright install     # one-time: download browsers
-npx playwright test        # runs UI + API tests
-npx playwright show-report # view the HTML report
+npx playwright install
+npx playwright test
 ```
 
-## Pages (UI practice)
+View the HTML report after a run:
 
-| Page | What to practice |
-|------|------------------|
-| `/login.html` | `fill`, `click`, success/error assertions |
-| `/products.html` | tables, rows, add/delete, `selectOption`, data-driven checks |
-| `/widgets.html` | checkboxes, radios, dropdown, file upload, hover, dialogs, new tab, auto-waiting |
+```bash
+npx playwright show-report
+```
 
-Valid login: `tomsmith` / `SuperSecretPassword!`
+Run only the critical-path smoke tests:
 
-## REST API reference
+```bash
+npx playwright test --grep @smoke
+```
 
-Base URL: `http://localhost:3000`
+## The application under test
 
-| Method | Endpoint | Auth | Success | Notes |
-|--------|----------|------|---------|-------|
-| POST | `/api/login` | no | 200 | returns `{ token }`; 401 if wrong |
-| GET | `/api/products` | no | 200 | list all |
-| GET | `/api/products/:id` | no | 200 | 404 if missing |
-| POST | `/api/products` | yes | 201 | needs `name`, `price`; 400 if invalid, 401 if no token |
-| PUT | `/api/products/:id` | yes | 200 | 404 if missing |
-| DELETE | `/api/products/:id` | yes | 204 | 404 if missing |
-| POST | `/api/reset` | no | 200 | reseed data — call in test setup |
+A small Express app whose UI and REST API share the same data, so state created through one is visible through the other.
 
-Auth header: `Authorization: Bearer sdet-practice-token-123`
+**UI pages** — a login form, a products table, and a widgets page (checkboxes, radios, dropdown, file upload, hover menu, dialogs, new-tab handling).
 
-## Maps to your roadmap
+**REST API**
 
-- **P2 (Actions)** — login and widgets pages
-- **P2 (tabs, dialogs, uploads)** — widgets page
-- **P4 (API testing)** — the `/api` endpoints and `tests/api.spec.ts`
-- **P5 (CI/CD)** — `.github/workflows/playwright.yml` runs everything on every push
+| Method | Endpoint | Auth | Notes |
+|--------|----------|------|-------|
+| POST | `/api/login` | no | returns a token; 401 on bad credentials |
+| GET | `/api/products` | no | list all |
+| GET | `/api/products/:id` | no | 404 if missing |
+| POST | `/api/products` | yes | 201 on create; 401 without token |
+| PUT | `/api/products/:id` | yes | update |
+| DELETE | `/api/products/:id` | yes | 204 on delete |
+| POST | `/api/reset` | no | reseed data for test isolation |
+
+## CI
+
+Every push and pull request to `main` triggers the [GitHub Actions workflow](.github/workflows/playwright.yml): it checks out the code, installs dependencies and browsers, runs the full suite across Chromium and Firefox, and uploads the HTML report as an artifact. The badge at the top reflects the latest run.
