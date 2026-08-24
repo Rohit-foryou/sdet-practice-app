@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Widgets — SDET Practice</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav>
+    <a href="/index.html">Home</a>
+    <a href="/login.html">Login</a>
+    <a href="/products.html">Products</a>
+    <a href="/widgets.html">Widgets</a>
+  </nav>
+
+  <h1>Widgets</h1>
+
+  <h2>Checkboxes & radios</h2>
+  <label><input type="checkbox" id="subscribe" /> Subscribe to newsletter</label>
+  <label><input type="checkbox" id="terms" /> Accept terms</label>
+  <p>Plan:</p>
+  <label><input type="radio" name="plan" value="free" /> Free</label>
+  <label><input type="radio" name="plan" value="pro" /> Pro</label>
+
+  <h2>Dropdown</h2>
+  <label for="country">Country</label>
+  <select id="country">
+    <option value="">-- choose --</option>
+    <option value="in">India</option>
+    <option value="us">United States</option>
+    <option value="au">Australia</option>
+  </select>
+
+  <h2>File upload</h2>
+  <label for="file">Upload a file</label>
+  <input type="file" id="file" />
+  <p id="file-name"></p>
+
+  <h2>Hover menu</h2>
+  <div class="menu">
+    <button id="menu-btn">Hover me</button>
+    <div class="submenu" id="submenu">Hidden menu item</div>
+  </div>
+
+  <h2>Dialog</h2>
+  <button id="confirm-btn">Show confirm dialog</button>
+  <p id="dialog-result"></p>
+
+  <h2>New tab</h2>
+  <a href="/index.html" target="_blank" id="new-tab-link">Open home in a new tab</a>
+
+  <h2>Dynamic loading (auto-waiting practice)</h2>
+  <button id="load-btn">Load message</button>
+  <p id="loaded"></p>
+
+  <script>
+    document.getElementById("file").addEventListener("change", (e) => {
+      const name = e.target.files[0] ? e.target.files[0].name : "";
+      document.getElementById("file-name").textContent = name ? "Selected: " + name : "";
+    });
+
+    document.getElementById("confirm-btn").addEventListener("click", () => {
+      const ok = confirm("Do you want to proceed?");
+      document.getElementById("dialog-result").textContent = ok ? "You clicked OK" : "You clicked Cancel";
+    });
+
+    document.getElementById("load-btn").addEventListener("click", () => {
+      const el = document.getElementById("loaded");
+      el.textContent = "";
+      setTimeout(() => {
+        el.textContent = "Data loaded successfully";
+        el.className = "success";
+      }, 1500);
+    });
+  </script>
+</body>
+</html>

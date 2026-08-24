@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products — SDET Practice</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav>
+    <a href="/index.html">Home</a>
+    <a href="/login.html">Login</a>
+    <a href="/products.html">Products</a>
+    <a href="/widgets.html">Widgets</a>
+  </nav>
+
+  <h1>Products</h1>
+  <div class="hint">This table is loaded from <code>GET /api/products</code>. Adding or deleting calls the API too.</div>
+
+  <table id="products-table">
+    <thead>
+      <tr><th>ID</th><th>Name</th><th>Price</th><th>Category</th><th>In stock</th><th></th></tr>
+    </thead>
+    <tbody id="products-body"></tbody>
+  </table>
+
+  <h2>Add a product</h2>
+  <label for="new-name">Name</label>
+  <input type="text" id="new-name" />
+  <label for="new-price">Price</label>
+  <input type="number" id="new-price" />
+  <label for="new-category">Category</label>
+  <select id="new-category">
+    <option value="electronics">electronics</option>
+    <option value="kitchen">kitchen</option>
+    <option value="stationery">stationery</option>
+  </select>
+  <button id="add-btn">Add product</button>
+  <p id="add-message"></p>
+
+  <script>
+    const TOKEN = "sdet-practice-token-123"; // demo only — real apps never hardcode this
+    const body = document.getElementById("products-body");
+
+    async function load() {
+      const res = await fetch("/api/products");
+      const items = await res.json();
+      body.innerHTML = "";
+      for (const p of items) {
+        const row = document.createElement("tr");
+        row.setAttribute("data-testid", "product-row-" + p.id);
+        row.innerHTML =
+          "<td>" + p.id + "</td>" +
+          "<td>" + p.name + "</td>" +
+          "<td>" + p.price + "</td>" +
+          "<td>" + p.category + "</td>" +
+          "<td>" + (p.inStock ? "Yes" : "No") + "</td>" +
+          '<td><button data-testid="delete-' + p.id + '">Delete</button></td>';
+        row.querySelector("button").addEventListener("click", () => remove(p.id));
+        body.appendChild(row);
+      }
+    }
+
+    async function remove(id) {
+      await fetch("/api/products/" + id, {
+        method: "DELETE",
+        headers: { Authorization: "Bearer " + TOKEN },
+      });
+      load();
+    }
+
+    document.getElementById("add-btn").addEventListener("click", async () => {
+      const msg = document.getElementById("add-message");
+      const name = document.getElementById("new-name").value;
+      const price = Number(document.getElementById("new-price").value);
+      const category = document.getElementById("new-category").value;
+      const res = await fetch("/api/products", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: "Bearer " + TOKEN },
+        body: JSON.stringify({ name, price, category }),
+      });
+      if (res.ok) {
+        msg.textContent = "Product added!";
+        msg.className = "success";
+        load();
+      } else {
+        msg.textContent = "Could not add product";
+        msg.className = "error";
+      }
+    });
+
+    load();
+  </script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+import {test, expect} from '@playwright/test'
+
+test.describe('Login', ()=>{
+    test.beforeEach(async ({page})=>{
+        await page.goto('/');
+    })
+
+    test('has correct title', async ({page})=>{
+        await expect(page).toHaveTitle(/SDET Practice App/);
+    })
+
+    test('has login link and will be redirected to login page', async({page})=>{
+        await page.getByRole('navigation').getByRole('link', {name: 'Login'}).click();
+        await expect(page).toHaveTitle(/Login/);
+    })
+
+    test('fill form and submit it', async({page})=>{
+        await page.goto('/login.html');
+        await page.getByLabel('Username').fill('tomsmith');
+        await page.getByLabel('Password').fill('SuperSecretPassword!');
+        await page.getByRole('button', {name: 'Log in'}).click();
+        await expect(page.getByText('You logged into a secure area!')).toBeVisible();
+    })
+})

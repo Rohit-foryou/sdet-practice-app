@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — SDET Practice</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav>
+    <a href="/index.html">Home</a>
+    <a href="/login.html">Login</a>
+    <a href="/products.html">Products</a>
+    <a href="/widgets.html">Widgets</a>
+  </nav>
+
+  <h1>Login</h1>
+  <div class="hint">Valid credentials: <strong>tomsmith</strong> / <strong>SuperSecretPassword!</strong></div>
+
+  <label for="username">Username</label>
+  <input type="text" id="username" name="username" />
+
+  <label for="password">Password</label>
+  <input type="password" id="password" name="password" />
+
+  <button id="login-btn">Log in</button>
+
+  <p id="message"></p>
+
+  <script>
+    const btn = document.getElementById("login-btn");
+    const msg = document.getElementById("message");
+    btn.addEventListener("click", async () => {
+      msg.textContent = "";
+      msg.className = "";
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+      const res = await fetch("/api/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password }),
+      });
+      if (res.ok) {
+        msg.textContent = "You logged into a secure area!";
+        msg.className = "success";
+      } else {
+        msg.textContent = "Your username or password is invalid!";
+        msg.className = "error";
+      }
+    });
+  </script>
+</body>
+</html>

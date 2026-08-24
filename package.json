@@ -1,0 +1,17 @@
+{
+  "name": "sdet-practice-app",
+  "version": "1.0.0",
+  "description": "A practice web app + REST API for learning Playwright UI, API and CI/CD testing",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "test": "playwright test"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.47.0",
+    "typescript": "^5.5.4"
+  }
+}

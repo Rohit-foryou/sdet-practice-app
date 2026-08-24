@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SDET Practice App</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav>
+    <a href="/index.html">Home</a>
+    <a href="/login.html">Login</a>
+    <a href="/products.html">Products</a>
+    <a href="/widgets.html">Widgets</a>
+  </nav>
+
+  <h1>SDET Practice App</h1>
+  <p>A small, stable app built for practicing test automation. Nothing here changes unexpectedly, so your locators stay reliable.</p>
+
+  <h2>What you can practice</h2>
+  <table>
+    <thead>
+      <tr><th>Page</th><th>Skills</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><a href="/login.html">Login</a></td><td>fill, click, form validation, success/error assertions</td></tr>
+      <tr><td><a href="/products.html">Products</a></td><td>tables, rows, add/delete, data-driven checks (UI talks to the API)</td></tr>
+      <tr><td><a href="/widgets.html">Widgets</a></td><td>checkboxes, radios, select, upload, hover, dialogs, tabs, auto-waiting</td></tr>
+      <tr><td>REST API</td><td>GET/POST/PUT/DELETE, auth tokens, status codes (see README)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="hint">The same data powers both the UI and the API — so you can create a product via the API and verify it appears in the UI table.</div>
+</body>
+</html>
