@@ -17,7 +17,7 @@ input[type=text], input[type=password], input[type=number], select {
 }
 button {
   margin-top: 12px; padding: 8px 16px; border: none; border-radius: 6px;
-  background: #2952cc; color: white; font-size: 14px; cursor: pointer;
+  background: #e63946; color: white; font-size: 14px; cursor: pointer;
 }
 button:hover { background: #1f3fa0; }
 .hint { background: #f3f6ff; border-left: 3px solid #2952cc; padding: 8px 12px; font-size: 14px; margin: 12px 0; }
