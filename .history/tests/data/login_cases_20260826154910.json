@@ -1,0 +1,5 @@
+[
+  { "username": "tomsmith", "password": "SuperSecretPassword!", "shouldSucceed": true },
+  { "username": "wrong", "password": "wrong", "shouldSucceed": false },
+  { "username": "tomsmith", "password": "wrongpass", "shouldSucceed": false }
+]

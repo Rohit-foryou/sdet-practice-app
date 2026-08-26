@@ -2,10 +2,14 @@ import {test as base} from '@playwright/test';
 import {LoginPage} from '../pages/LoginPage';
 import {Page} from '@playwright/test';
 
+const username = process.env.TEST_USERNAME!;
+const password = process.env.TEST_PASSWORD!;
+
 type MyFixtures={
     loginPage: LoginPage;
     authenticatedPage: Page;
     authToken: string;
+    
 }
 
 export const test = base.extend<MyFixtures>({
@@ -16,14 +20,14 @@ export const test = base.extend<MyFixtures>({
     },
 
     authenticatedPage: async({page, loginPage}, use)=>{
-        await loginPage.login('tomsmith', 'SuperSecretPassword!');
+        await loginPage.login(username, password);
         await loginPage.assertLoginSuccess();
         await use(page);
     },
 
     authToken: async({request}, use)=>{
         const res = await request.post('/api/login', {
-            data: {username: 'tomsmith', password: 'SuperSecretPassword!'},
+            data: {username,password},
         });
         const {token} = await res.json();
         await use(token);
