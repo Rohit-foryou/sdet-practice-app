@@ -8,10 +8,12 @@
     "test": "playwright test"
   },
   "dependencies": {
+    "dotenv": "^17.4.2",
     "express": "^4.19.2"
   },
   "devDependencies": {
     "@playwright/test": "^1.47.0",
+    "@types/node": "^26.3.0",
     "typescript": "^5.5.4"
   }
 }
